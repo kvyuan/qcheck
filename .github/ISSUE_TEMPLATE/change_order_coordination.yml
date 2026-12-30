@@ -1,72 +1,44 @@
-name: Bug Report
-description: File a bug report.
-title: "[Bug]: "
-labels: ["bug", "triage"]
-projects: ["octo-org/1", "octo-org/44"]
-assignees:
-  - octocat
-type: bug
+name: Promotion Change Order Coordination
+description: File a request for a change order to be coordinated with the ITAAP Enginering team
+title: "[Promotion Request] for app code: "
+labels: ["promotion change order coordination"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time to fill out this bug report!
-  - type: input
-    id: contact
-    attributes:
-      label: Contact Details
-      description: How can we get in touch with you if we need more info?
-      placeholder: ex. email@example.com
-    validations:
-      required: false
-  - type: textarea
-    id: what-happened
-    attributes:
-      label: What happened?
-      description: Also tell us, what did you expect to happen?
-      placeholder: Tell us what you see!
-      value: "A bug happened!"
-    validations:
-      required: true
+        Thanks for taking the time to fill out this coordination request. Please fill out the following information to help us understand your request and how we can best assist you.
   - type: dropdown
-    id: version
+    id: gmam-or-not
     attributes:
-      label: Version
-      description: What version of our software are you running?
+      label: GMAM or NOT
+      description: Does your promotion target -priv that requires GMAM credentials?
       options:
-        - 1.0.2 (Default)
-        - 1.0.3 (Edge)
-      default: 0
-    validations:
-      required: true
-  - type: dropdown
-    id: browsers
-    attributes:
-      label: What browsers are you seeing the problem on?
-      multiple: true
-      options:
-        - Firefox
-        - Chrome
-        - Safari
-        - Microsoft Edge
-  - type: textarea
-    id: logs
-    attributes:
-      label: Relevant log output
-      description: Please copy and paste any relevant log output. This will be automatically formatted into code, so no need for backticks.
-      render: shell
+        - YES
+        - NO
+      default: NO
   - type: checkboxes
-    id: terms
+    id: gmam-terms
     attributes:
-      label: Code of Conduct
-      description: By submitting this issue, you agree to follow our [Code of Conduct](https://example.com).
+      label: Reviewed by GMAM reviewer group
+      description: If "YES" selected for the previous question, then by checking this box, you certify that the project code, credentials, inventories, and templates involved have been reviewed by the GMAM reviewer group and are compliant with GMAM standards.
       options:
-        - label: I agree to follow this project's Code of Conduct
-          required: true
-  - type: upload
-    id: screenshots
+        - label: I certify that the project code, credentials, inventories, and templates involved have been reviewed by the GMAM reviewer group and are compliant with GMAM standards.
+          required: false
+  - type: dropdown
+    id: all-the-way-to-prod
     attributes:
-      label: Upload screenshots
-      description: If applicable, add screenshots to help explain your problem.
+      label: All the way to Prod?
+      description: Does your promotion go all the way to production?
+      options:
+        - YES
+        - NO
+      default: NO
+  - type: textarea
+    id: what-needs-to-be-promoted
+    attributes:
+      label: What needs to be promoted?
+      description: Please provide a dictionary of the items that need to be promoted, including any relevant details.
+      placeholder: Tell us what you see!
+      value: "projects: \n  - project_name_1\n  - project_name_2\njob_templates: \n  - job_template_1\n  - job_template_2: \n    fork: 2\n    slice: 4\n workflow_templates: \n  - workflow_template_1\n  - workflow_template_2\n"
     validations:
       required: false
