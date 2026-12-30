@@ -1,44 +1,68 @@
 name: Promotion Change Order Coordination
-description: File a request for a change order to be coordinated with the ITAAP Enginering team
-title: "[Promotion Request] for app code: "
+description: File a request for a change order to be coordinated with the ITAAP Engineering team.
+title: "[Promotion Request] - "
 labels: ["promotion change order coordination"]
+
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time to fill out this coordination request. Please fill out the following information to help us understand your request and how we can best assist you.
+        Thanks for submitting a promotion coordination request.
+
+        Please provide the following information to help the ITAAP Engineering team coordinate your promotion.
+
   - type: dropdown
     id: gmam-or-not
     attributes:
-      label: GMAM or NOT
-      description: Does your promotion target -priv that requires GMAM credentials?
+      label: GMAM Required?
+      description: Does your promotion target a -priv environment that requires GMAM credentials?
       options:
         - YES
         - NO
-      default: NO
+      default: 1
+    validations:
+      required: true
+
   - type: checkboxes
     id: gmam-terms
     attributes:
-      label: Reviewed by GMAM reviewer group
-      description: If "YES" selected for the previous question, then by checking this box, you certify that the project code, credentials, inventories, and templates involved have been reviewed by the GMAM reviewer group and are compliant with GMAM standards.
+      label: GMAM Compliance Certification
+      description: If GMAM is required, confirm that the project code, credentials, inventories, and templates have been reviewed by the GMAM reviewer group.
       options:
-        - label: I certify that the project code, credentials, inventories, and templates involved have been reviewed by the GMAM reviewer group and are compliant with GMAM standards.
+        - label: I certify that the project code, credentials, inventories, and templates involved have been reviewed by the GMAM reviewer group and comply with GMAM standards.
           required: false
+
   - type: dropdown
     id: all-the-way-to-prod
     attributes:
-      label: All the way to Prod?
-      description: Does your promotion go all the way to production?
+      label: Promotion to Production?
+      description: Does this promotion go all the way to production?
       options:
         - YES
         - NO
-      default: NO
+      default: 1
+    validations:
+      required: true
+
   - type: textarea
     id: what-needs-to-be-promoted
     attributes:
-      label: What needs to be promoted?
-      description: Please provide a dictionary of the items that need to be promoted, including any relevant details.
-      placeholder: Tell us what you see!
-      value: "projects: \n  - project_name_1\n  - project_name_2\njob_templates: \n  - job_template_1\n  - job_template_2: \n    fork: 2\n    slice: 4\n workflow_templates: \n  - workflow_template_1\n  - workflow_template_2\n"
+      label: Promotion Manifest
+      description: Provide a YAML dictionary of the items that need to be promoted, including relevant configuration details.
+      placeholder: Provide your promotion manifest here.
+      value: |
+        projects:
+          - project_name_1
+          - project_name_2
+
+        job_templates:
+          - job_template_1
+          - job_template_2:
+              fork: 2
+              slice: 4
+
+        workflow_templates:
+          - workflow_template_1
+          - workflow_template_2
     validations:
-      required: false
+      required: true
