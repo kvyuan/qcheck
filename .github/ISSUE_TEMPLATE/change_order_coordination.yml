@@ -17,8 +17,8 @@ body:
       label: GMAM Required?
       description: Does your promotion target a -priv environment that requires GMAM credentials?
       options:
-        - YES
-        - NO
+        - "YES"
+        - "NO"
       default: 1
     validations:
       required: true
@@ -38,8 +38,8 @@ body:
       label: Promotion to Production?
       description: Does this promotion go all the way to production?
       options:
-        - YES
-        - NO
+        - "YES"
+        - "NO"
       default: 1
     validations:
       required: true
